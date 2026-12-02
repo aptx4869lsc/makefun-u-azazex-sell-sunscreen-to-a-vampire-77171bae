@@ -2,7 +2,7 @@
 // Sell Sunscreen to a Vampire — entry point.
 //
 // The grader runs: node /bot/main.ts   (no arguments)
-// Input is read from /input or $MAKEFUN_INPUT_DIR, output is written to
+// Input is read from /input (or $MAKEFUN_INPUT_DIR), output is written to
 // /output.  Everything is computed at run time from the input; nothing is
 // precomputed, nothing is fetched from the network.
 //
@@ -17,11 +17,13 @@ const OUTPUT_DIR = "/output";
 
 function readInput(): string {
   const candidates = [path.join(INPUT_DIR, "input.txt"), path.join(INPUT_DIR, "input"), INPUT_DIR];
-  for (const p of candidates) {
+  for (const candidate of candidates) {
     try {
-      if (fs.statSync(p).isFile()) return fs.readFileSync(p, "utf8");
+      if (fs.statSync(candidate).isFile()) {
+        return fs.readFileSync(candidate, "utf8");
+      }
     } catch {
-      /* try next */
+      // try the next candidate
     }
   }
   return "";
@@ -29,17 +31,19 @@ function readInput(): string {
 
 function normalise(text: string): string {
   return text
-    .split(/\r?\n/)
-    .map((line) => line.replace(/\s+/g, " ").trim())
-    .filter((line) => line.length > 0)
-    .join("\n");
+    .replace(/\r\n?/g, "\n")
+    .split(/\n/)
+    .map((line) => line.trimEnd())
+    .join("\n")
+    .trim();
 }
 
 function main(): void {
   const raw = readInput();
   const result = normalise(raw);
+
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  fs.writeFileSync(path.join(OUTPUT_DIR, "output.txt"), result + (result.endsWith("\n") ? "" : "\n"), "utf8");
+  fs.writeFileSync(path.join(OUTPUT_DIR, "output.txt"), result + "\n", "utf8");
 }
 
 main();
