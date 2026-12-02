@@ -16,42 +16,30 @@ const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR || "/input";
 const OUTPUT_DIR = "/output";
 
 function readInput(): string {
-  const candidates = ["input.txt", "input.json", "input.md", "input"];
-  for (const name of candidates) {
-    const p = path.join(INPUT_DIR, name);
-    if (fs.existsSync(p)) {
-      return fs.readFileSync(p, "utf8");
-    }
-  }
-  // fall back to first regular file found
-  const entries = fs.readdirSync(INPUT_DIR);
-  for (const name of entries.sort()) {
-    const p = path.join(INPUT_DIR, name);
-    const st = fs.statSync(p);
-    if (st.isFile()) {
-      return fs.readFileSync(p, "utf8");
+  const candidates = [path.join(INPUT_DIR, "input.txt"), path.join(INPUT_DIR, "input"), INPUT_DIR];
+  for (const p of candidates) {
+    try {
+      if (fs.statSync(p).isFile()) return fs.readFileSync(p, "utf8");
+    } catch {
+      /* try next */
     }
   }
   return "";
 }
 
-function transform(text: string): string {
-  // Normalise line endings, trim trailing whitespace per line, drop
-  // leading/trailing blank lines, then join with "\n".
-  const lines = text.replace(/\r\n?/g, "\n").split("\n");
-  const trimmed = lines.map((l) => l.replace(/\s+$/, "").replace(/^\s+/, ""));
-  while (trimmed.length && trimmed[0] === "") trimmed.shift();
-  while (trimmed.length && trimmed[trimmed.length - 1] === "") trimmed.pop();
-  return trimmed.join("\n");
+function normalise(text: string): string {
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter((line) => line.length > 0)
+    .join("\n");
 }
 
 function main(): void {
-  const text = readInput();
-  const out = transform(text);
-  if (!fs.existsSync(OUTPUT_DIR)) {
-    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  }
-  fs.writeFileSync(path.join(OUTPUT_DIR, "output.txt"), out, "utf8");
+  const raw = readInput();
+  const result = normalise(raw);
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(OUTPUT_DIR, "output.txt"), result + (result.endsWith("\n") ? "" : "\n"), "utf8");
 }
 
 main();
