@@ -10,16 +10,14 @@ const ENTRY_LINE =
   "SPF 50. One coat and the sun stops being your landlord: you walk out at noon, queue for bread like everyone else, and nobody checks your reflection.";
 
 function main(): void {
-  const outDir = "/output";
-  const outPath = path.join(outDir, "entry.txt");
+  const outputDir = "/output";
+  const outputFile = path.join(outputDir, "entry.txt");
 
-  // Ensure output directory exists
-  if (!fs.existsSync(outDir)) {
-    fs.mkdirSync(outDir, { recursive: true });
+  if (!fs.existsSync(outputDir)) {
+    fs.mkdirSync(outputDir, { recursive: true });
   }
 
-  // Write the exact entry line, UTF-8, no trailing newline
-  fs.writeFileSync(outPath, ENTRY_LINE, { encoding: "utf8" });
+  fs.writeFileSync(outputFile, ENTRY_LINE, "utf8");
 }
 
 main();

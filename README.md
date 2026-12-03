@@ -12,4 +12,8 @@ The entrypoint writes the entry line to `/output/entry.txt` (UTF-8, no trailing 
 
 ## Strategy
 
-The winning line uses specific nouns (SPF 50, noon, bread), second-person address ("you"), and a twist (sun as landlord, reflection check) to create a sharp, humorous pitch.
+The winning line uses:
+- Specific noun: "SPF 50", "landlord", "bread"
+- Second person: "you walk out", "nobody checks your reflection"
+- Twist: Sun as landlord vs. freedom to queue like humans
+- Full length usage
