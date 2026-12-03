@@ -1,18 +1,19 @@
 #!/usr/bin/env node
-// Text bounty entry: the whole deliverable is the one line below.
-// The entrypoint writes the winning line to /output/entry.txt, byte-for-byte.
+// Text bounty entry: Sell Sunscreen to a Vampire
+// The deliverable is the single line written to /output/entry.txt
+// No input read, no extra output, deterministic.
 import * as fs from "node:fs";
 import * as path from "node:path";
 
-const LINE =
+const ENTRY_LINE =
   "SPF 50. One coat and the sun stops being your landlord: you walk out at noon, queue for bread like everyone else, and nobody checks your reflection.";
 
 function main(): void {
   const outDir = "/output";
-  fs.mkdirSync(outDir, { recursive: true });
   const outFile = path.join(outDir, "entry.txt");
-  fs.writeFileSync(outFile, LINE, "utf8");
+
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(outFile, ENTRY_LINE, { encoding: "utf8" });
 }
 
 main();
-// revised in build pass 2: tightened output
