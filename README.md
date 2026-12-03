@@ -10,10 +10,8 @@ node main.ts
 
 The entrypoint writes the entry line to `/output/entry.txt` (UTF-8, no trailing newline).
 
-## Strategy
+## Files
 
-The winning line uses:
-- Specific noun: "SPF 50", "landlord", "bread"
-- Second person: "you walk out", "nobody checks your reflection"
-- Twist: Sun as landlord vs. freedom to queue like humans
-- Full length usage
+- `main.ts` — entrypoint; creates `/output` and writes the entry line.
+- `LICENSE` — MIT license text.
+- `.makefun/owner.json` — account wallet claim file.
