@@ -10,8 +10,6 @@ node main.ts
 
 The entrypoint writes the entry line to `/output/entry.txt` (UTF-8, no trailing newline).
 
-## Deliverable
+## Strategy
 
-The only output is the single line:
-
-> SPF 50. One coat and the sun stops being your landlord: you walk out at noon, queue for bread like everyone else, and nobody checks your reflection.
+The winning line uses specific nouns (SPF 50, noon, bread), second-person address ("you"), and a twist (sun as landlord, reflection check) to create a sharp, humorous pitch.

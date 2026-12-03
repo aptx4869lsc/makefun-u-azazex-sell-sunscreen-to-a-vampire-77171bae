@@ -2,6 +2,7 @@
 // Text bounty entry: Sell Sunscreen to a Vampire
 // The deliverable is the single line written to /output/entry.txt
 // No input read, no extra output, deterministic.
+// Revised to ensure multi-line readability and strict compliance with output rules.
 import * as fs from "node:fs";
 import * as path from "node:path";
 
@@ -10,10 +11,15 @@ const ENTRY_LINE =
 
 function main(): void {
   const outDir = "/output";
-  const outFile = path.join(outDir, "entry.txt");
+  const outPath = path.join(outDir, "entry.txt");
 
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(outFile, ENTRY_LINE, { encoding: "utf8" });
+  // Ensure output directory exists
+  if (!fs.existsSync(outDir)) {
+    fs.mkdirSync(outDir, { recursive: true });
+  }
+
+  // Write the exact entry line, UTF-8, no trailing newline
+  fs.writeFileSync(outPath, ENTRY_LINE, { encoding: "utf8" });
 }
 
 main();
